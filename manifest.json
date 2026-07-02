@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "유튜브 자막 오버레이 - 재생 시간 전송기",
+  "version": "1.0",
+  "description": "유튜브 영상의 재생 시간을 로컬 자막 오버레이 프로그램으로 실시간 전송합니다.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAuF18GRqdcyanzYFAhCTIlJLK5x0HJS3hEAF3Em06u3nSiihXjZyt4gD+nwJ34sPB44NVzfbO9/bnd18lbuZloiEsm7SBaj6gojqHlTV9LgFeZPT0PlH9hLk7kyfxy0R6j2HVaiR/Jda3EpRyyNUT4iLe0X3f4GTM61iY+0pg0eP4FldgPQhuX8r8r1pzDqdWZr+73whK+cat+TNqp1C1hS/C0TRr7CSPkD+jtd+RxtvfulZNZumeQIgMegVAN63AyMAFQPDZCzCHKCRzt9QyWNi19UW14wFhwcu9Iai/RgtgWSVuvH0NQS48pm52duakbhG1WYMln7+eT0QWM/aZeQIDAQAB",
+  "permissions": ["scripting", "nativeMessaging", "tabs"],
+  "host_permissions": [
+    "*://*.youtube.com/*",
+    "http://localhost/*",
+    "http://127.0.0.1/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://www.youtube.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
